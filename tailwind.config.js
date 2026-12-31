@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
@@ -9,6 +8,7 @@ export default {
         muted: "#B4BCCB",
         electric: "#4C9DFF",
         glint: "#5EDCF7",
+        metal: { bronze: "#E9A878", silver: "#D9E0EC", gold: "#F2CF6B" },
       },
       fontFamily: {
         display: ["Anton", "Impact", "Haettenschweiler", "Arial Narrow Bold", "sans-serif"],

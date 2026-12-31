@@ -7,7 +7,8 @@
     background: #0b0a10;
     color: #f4f6fb;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 1rem;
+    position: relative;
   }
 
   body {
@@ -261,6 +262,178 @@
     .portrait-frame { width: 100%; max-width: 380px; }
   }
 
+  /* ---- Shared section parts ---- */
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-muted transition-colors hover:border-glint/60 hover:text-white;
+    background: rgb(14 15 24 / 0.6);
+  }
+
+  .pill[aria-pressed="true"],
+  .pill[aria-selected="true"] {
+    @apply border-glint bg-none text-white;
+    background: rgb(45 110 255 / 0.28);
+  }
+
+  .tag {
+    @apply rounded-full border border-white/15 px-3 py-1 font-mono text-xs text-muted;
+  }
+
+  /* Pipeline assembly: frames flash up, content fades in, 800ms in total */
+  .assemble-content { opacity: 0; }
+
+  .assemble-frames {
+    @apply pointer-events-none absolute inset-x-4 top-16 grid grid-cols-3 gap-3 opacity-0 sm:inset-x-8;
+    height: min(calc(100% - 8rem), 60vh);
+  }
+
+  .assemble-frames > span {
+    @apply rounded-2xl border border-glint/50 p-3 font-mono text-xs text-glint;
+    opacity: 0;
+  }
+
+  .assemble-frames b { font-weight: 400; }
+
+  .assemble[data-assembled="true"] .assemble-content { animation: fade-in 0.5s ease-out 0.3s both; }
+  .assemble[data-assembled="true"] .assemble-frames { opacity: 1; }
+  .assemble[data-assembled="true"] .assemble-frames > span { animation: frame-flash 0.5s ease-out both; }
+  .assemble[data-assembled="true"] .assemble-frames > :nth-child(2) { animation-delay: 0.1s; }
+  .assemble[data-assembled="true"] .assemble-frames > :nth-child(3) { animation-delay: 0.2s; }
+
+  /* ---- Journey ---- */
+  .journey-point {
+    @apply absolute flex flex-col items-center rounded-2xl text-center;
+    transform: translate(-50%, -14px);
+  }
+
+  .journey-point-above {
+    @apply flex-col-reverse;
+    transform: translate(-50%, calc(-100% + 14px));
+  }
+
+  .journey-dot {
+    @apply my-1 block h-5 w-5 flex-shrink-0 rounded-full border-4 border-ink bg-electric transition-transform;
+    box-shadow: 0 0 0 1.5px #4c9dff;
+  }
+
+  .journey-point:hover .journey-dot { transform: scale(1.2); }
+
+  .journey-point[aria-selected="true"] .journey-dot {
+    background: #5edcf7;
+    box-shadow: 0 0 0 2px #5edcf7, 0 0 24px 4px rgb(94 220 247 / 0.6);
+    transform: scale(1.3);
+  }
+
+  /* ---- Projects ---- */
+  .ring-stage {
+    @apply cursor-grab select-none rounded-3xl active:cursor-grabbing;
+    perspective: 1400px;
+    touch-action: pan-y;
+  }
+
+  .ring-cards {
+    @apply pointer-events-none grid justify-items-center; /* or it would cover the cards behind it */
+    transform-style: preserve-3d;
+  }
+
+  .ring-card {
+    @apply pointer-events-auto;
+    grid-area: 1 / 1;
+    width: min(480px, 74vw);
+  }
+
+  .swipe-row {
+    @apply -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4;
+  }
+
+  .swipe-row > li { @apply w-[86%] flex-shrink-0 snap-start; }
+
+  /* ---- Data pipeline ---- */
+  .flow {
+    @apply relative mb-2 h-20 overflow-hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent);
+  }
+
+  .flow::before {
+    content: "";
+    @apply absolute inset-x-0 top-1/2 h-px;
+    background: linear-gradient(90deg, #cd7f45, #c9d3e3 50%, #e8bd4a);
+    opacity: 0.45;
+  }
+
+  /* Full-width carrier, so translateX(100%) equals one trip along the track */
+  .flow-particle {
+    @apply absolute inset-x-0 top-1/2;
+    animation: flow-travel 9s linear infinite;
+  }
+
+  .flow-particle > i {
+    @apply absolute -left-1 -top-1 h-2 w-2 rounded-full;
+    animation: 9s linear infinite;
+  }
+
+  .flow-bronze { background: #e08a4a; box-shadow: 0 0 12px #e08a4a; }
+  .flow-silver { background: #d9e0ec; box-shadow: 0 0 12px #d9e0ec; }
+  .flow-gold { background: #ffd35c; box-shadow: 0 0 14px #ffd35c; }
+  .flow-particle > .flow-bronze { animation-name: show-bronze; }
+  .flow-particle > .flow-silver { animation-name: show-silver; }
+  .flow-particle > .flow-gold { animation-name: show-gold; }
+
+  .flow[data-running="false"] * { animation-play-state: paused; }
+
+  .layer-tab {
+    @apply rounded-3xl border border-white/10 p-3 text-left transition-colors sm:p-6;
+    background: rgb(16 17 27 / 0.62);
+  }
+
+  .layer-tab:hover { border-color: rgb(255 255 255 / 0.35); }
+
+  .layer-tab[aria-selected="true"] {
+    border-color: currentColor;
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+
+  /* ---- Tech strip ---- */
+  .tech-strip { @apply relative flex items-center gap-3 border-y border-white/10 py-5 pr-4; }
+  .tech-strip-window {
+    @apply min-w-0 flex-1 overflow-hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+  }
+  .tech-strip-track { @apply flex w-max; animation: strip 60s linear infinite; }
+  .tech-strip-list { @apply flex flex-shrink-0 font-display text-3xl uppercase text-white/80 sm:text-4xl; }
+  .tech-strip-list li { @apply px-6; }
+  .tech-strip[data-running="false"] .tech-strip-track,
+  .tech-strip-window:hover .tech-strip-track { animation-play-state: paused; }
+
+  /* ---- Footer name ---- */
+  .footer-name {
+    @apply flex flex-col items-center justify-center font-display uppercase leading-[1.1] md:flex-row md:gap-[0.22em];
+    font-size: 17vw;
+  }
+
+  .footer-word { white-space: nowrap; }
+
+  .footer-letter {
+    @apply relative inline-block text-transparent;
+    -webkit-text-stroke: 1px rgb(143 216 255 / 0.45);
+  }
+
+  /* Lit copy of the letter; only its opacity changes */
+  .footer-letter::after {
+    content: attr(data-letter);
+    position: absolute;
+    inset: 0;
+    color: #5edcf7;
+    text-shadow: 0 0 28px rgb(76 157 255 / 0.9);
+    opacity: 0;
+    transition: opacity 1.4s;
+  }
+
+  .footer-letter:hover::after { opacity: 1; transition-duration: 0.1s; }
+
+  @media (min-width: 768px) {
+    .footer-name { font-size: min(10vw, 11rem); }
+  }
+
   @media (max-width: 767px) {
     .ambient-spot { width: 130vmax; height: 130vmax; animation: none; }
     .ambient-spot-c { display: none; }
@@ -268,6 +441,23 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ambient-spot { animation: none; }
+    .assemble-content { opacity: 1; }
+    .assemble[data-assembled] .assemble-content { animation: none; }
+    .assemble-frames { display: none; }
+
+    /* Particles rest along the track, already refined to the colour of their layer */
+    .flow-particle { animation: none; transform: translateX(var(--rest)); }
+    .flow-particle > i { animation: none; opacity: 0; }
+    .flow-particle[data-rest="bronze"] > .flow-bronze,
+    .flow-particle[data-rest="silver"] > .flow-silver,
+    .flow-particle[data-rest="gold"] > .flow-gold { opacity: 1; }
+
+    .tech-strip-toggle,
+    .tech-strip-list[aria-hidden] { display: none; }
+    .tech-strip-track { width: auto; animation: none; }
+    .tech-strip-list { flex-shrink: 1; flex-wrap: wrap; }
+
+    .glass::after, .glass-edge > i, .footer-letter::after, .journey-dot { transition: none; }
   }
 }
 
@@ -276,3 +466,16 @@
 @keyframes drift-c { to { transform: translate3d(12vmax, -10vmax, 0) scale(1.12); } }
 @keyframes word-draw { from { stroke-dashoffset: 1100; } to { stroke-dashoffset: 0; } }
 @keyframes word-fill { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes frame-flash { 0% { opacity: 0; transform: scale(0.96); } 40% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes strip { to { transform: translateX(-50%); } }
+@keyframes flow-travel {
+  0% { transform: translate(0, var(--scatter)); }
+  30% { transform: translate(30%, calc(var(--scatter) * -0.7)); }
+  55% { transform: translate(55%, calc(var(--scatter) * 0.25)); }
+  72% { transform: translate(72%, 0); }
+  100% { transform: translate(100%, 0); }
+}
+@keyframes show-bronze { 0%, 30% { opacity: 1; } 38%, 100% { opacity: 0; } }
+@keyframes show-silver { 0%, 30% { opacity: 0; } 38%, 62% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes show-gold { 0%, 62% { opacity: 0; } 70%, 100% { opacity: 1; } }

@@ -1,15 +1,17 @@
 # Portfolio Website
 
-A modern, interactive portfolio website built with React, Vite, and Tailwind CSS.
+A dark, cinematic single-page portfolio built with React, Vite, Tailwind CSS and Framer Motion.
 
 ## Features
 
-- Responsive design with light/dark theme (persisted to `localStorage`)
-- Animated with Framer Motion — scroll reveals, animated counters, typewriter hero
-- Interactive sections: filterable skills, expandable experience timeline,
-  medallion-architecture explorer, tag-filtered projects
-- Particle background effects
-- Modern UI with Tailwind CSS
+- Ambient lighting: three drifting glows and a top LED strip that cross-fade to
+  each section's colour, plus a pointer spotlight on desktop
+- Self-drawing "PORTFOLIO" intro, played once per browser session
+- Curved career timeline, draggable 3D project ring, filterable skills and an
+  animated Bronze → Silver → Gold pipeline
+- Downloadable business card (PNG with photo, summary and QR code)
+- Keyboard accessible, and fully still under `prefers-reduced-motion`
+- Lighter layouts and fewer effects on phones
 
 ## Installation
 
@@ -55,23 +57,36 @@ portfolio/
 ├── public/                # Served as-is (favicon)
 ├── src/
 │   ├── assets/            # Logos, certification badges, profile photo
-│   ├── App.jsx            # All UI components and page layout
+│   ├── components/        # Shared pieces: lighting, menu, cards, timeline details, project ring
+│   ├── sections/          # One file per page section
+│   ├── lib/               # Glow colours, hooks and tab keyboard handling
+│   ├── App.jsx            # Page layout and section order
 │   ├── businessCard.js    # Draws the downloadable business card (photo, summary, QR)
-│   ├── data.js            # All résumé content — edit this to update the site
-│   ├── main.jsx           # Entry point
-│   └── index.css          # Tailwind directives + base styles
+│   ├── data.js            # All content: edit this to update the site
+│   ├── main.jsx           # Entry point and fonts
+│   └── index.css          # Tailwind layers, lighting, effects and reduced-motion rules
 ├── index.html             # HTML template
 ├── vite.config.js         # Vite configuration
-├── tailwind.config.js     # Tailwind CSS configuration (darkMode: 'class')
+├── tailwind.config.js     # Tailwind CSS configuration (colours and fonts)
 ├── postcss.config.js      # PostCSS configuration
 └── package.json           # Project dependencies
 ```
 
 ## Updating content
 
-All résumé-derived content lives in [`src/data.js`](src/data.js) — experience,
-skills, projects, certifications, contact details and the hero highlight badge.
-`src/App.jsx` contains no hardcoded copy, so updating the site is a one-file edit.
+Experience, skills, projects, certifications and contact details live in
+[`src/data.js`](src/data.js). Section headings and button labels are in `src/sections/`.
+
+- **Current job:** set `current: true` on one entry in `EXPERIENCES`. The hero badge,
+  About facts and business card all read it from there.
+- **Highlighted phrases:** `SUMMARY_HIGHLIGHTS` must match text inside `SUMMARY` exactly.
+- **Section light:** set `glow` in `SECTIONS`; colours are in `src/lib/glow.js`. Keep
+  `strength` low enough for text to stay readable.
+- **Portrait:** add a transparent `src/assets/profile-cutout.png` and the hero uses it
+  instead of the framed photo.
+
+Write Tailwind and CSS class names in full. Names assembled from variables are
+removed from the build.
 
 To add a company or certification logo, drop the image in `src/assets/`, import
 it at the top of `data.js`, and assign it to the relevant `logo`/`img` field.
@@ -98,4 +113,5 @@ which builds the site and publishes `dist/` to GitHub Pages.
 - Tailwind CSS 3
 - Framer Motion
 - Lucide React Icons
-- TS Particles
+- Anton, Manrope and JetBrains Mono, self-hosted through Fontsource
+- qrcode

@@ -15,7 +15,10 @@ export const GLOWS = {
 
 export const GLOW_NAMES = Object.keys(GLOWS);
 
-const smooth = (t) => t * t * (3 - 2 * t);
+const smooth = (value) => {
+  const t = Math.min(1, Math.max(0, value));
+  return t * t * (3 - 2 * t);
+};
 
 /**
  * Works out how strongly each colour shows at scroll position `at`.

@@ -1,13 +1,18 @@
 import { MotionConfig } from "framer-motion";
 
 import AmbientLight from "./components/AmbientLight";
+import Footer from "./components/Footer";
 import NavPill from "./components/NavPill";
 import Spotlight from "./components/Spotlight";
+import TechStrip from "./components/TechStrip";
+import About from "./sections/About";
+import Architecture from "./sections/Architecture";
+import Certifications from "./sections/Certifications";
+import Contact from "./sections/Contact";
+import Experience from "./sections/Experience";
 import Hero from "./sections/Hero";
-import {
-  About, Architecture, Certifications, Contact, Experience, Projects, Skills,
-} from "./sections/PreviousSections";
-import { CONTACT } from "./data";
+import Projects from "./sections/Projects";
+import Skills from "./sections/Skills";
 
 export default function App() {
   return (
@@ -19,7 +24,7 @@ export default function App() {
 
       {/* No background here: it would cover the ambient light. The base colour is on <html>. */}
       <div className="relative z-10">
-        {/* Clip cards that start off-screen before sliding in, so phones cannot scroll sideways */}
+        {/* Clips the project ring's side cards, so the page never scrolls sideways */}
         <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">
           <Hero />
           <About />
@@ -28,13 +33,10 @@ export default function App() {
           <Skills />
           <Architecture />
           <Certifications />
+          <TechStrip />
           <Contact />
         </main>
-        <footer className="py-10 text-center text-sm text-muted">
-          <span className="font-semibold text-white">{CONTACT.name}</span>
-          <span className="mx-2">|</span>
-          {CONTACT.title}
-        </footer>
+        <Footer />
       </div>
     </MotionConfig>
   );
