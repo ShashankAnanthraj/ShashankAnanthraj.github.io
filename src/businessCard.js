@@ -83,7 +83,8 @@ async function renderBusinessCard() {
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.clip();
-  ctx.drawImage(photo, cx - r, cy - r, r * 2, r * 2);
+  // The photo is portrait; use the square at its top, which holds the face.
+  ctx.drawImage(photo, 0, 0, photo.width, photo.width, cx - r, cy - r, r * 2, r * 2);
   ctx.restore();
 
   // Name and current role

@@ -53,7 +53,7 @@ function Portrait() {
   }
   return (
     <div className="portrait-frame">
-      <img src={profileImg} width="400" height="400" alt={`Portrait of ${CONTACT.name}`} fetchPriority="high" />
+      <img src={profileImg} width="800" height="1000" alt={`Portrait of ${CONTACT.name}`} fetchPriority="high" />
     </div>
   );
 }
