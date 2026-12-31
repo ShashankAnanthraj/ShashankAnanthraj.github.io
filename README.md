@@ -52,10 +52,11 @@ Follow these steps to set up the project locally:
 
 ```
 portfolio/
-├── public/                # Served as-is (resume PDF, favicon)
+├── public/                # Served as-is (favicon)
 ├── src/
 │   ├── assets/            # Logos, certification badges, profile photo
 │   ├── App.jsx            # All UI components and page layout
+│   ├── businessCard.js    # Draws the downloadable business card (photo, summary, QR)
 │   ├── data.js            # All résumé content — edit this to update the site
 │   ├── main.jsx           # Entry point
 │   └── index.css          # Tailwind directives + base styles

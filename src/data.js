@@ -3,6 +3,7 @@ import {
   Workflow, Brain, Snowflake, GitBranch,
 } from "lucide-react";
 
+import accentureImg from "./assets/accenture.png";
 import canarysImg from "./assets/Canarys.png";
 import dmImg from "./assets/dm.jpg";
 import quessImg from "./assets/quess.png";
@@ -37,12 +38,13 @@ export const CONTACT = {
   phone: "+91-6364280057",
   linkedin: "https://www.linkedin.com/in/shashank-anantharaju-a701951bb",
   github: "https://github.com/ShashankAnanthraj",
-  resume: "/Shashank_Anantharaju.pdf",
-  // Filename the browser saves as, independent of the served path.
-  resumeFileName: "Shashank_Anantharaju.pdf",
+  // Encoded in the business card's QR code.
+  website: "https://shashankananthraj.github.io/",
+  businessCardFileName: "Shashank_Anantharaju_Business_Card.png",
 };
 
 export const ROLES = [
+  "Data Architecture Senior Analyst",
   "Data Engineer",
   "Snowflake Developer",
   "Databricks & PySpark Engineer",
@@ -50,7 +52,11 @@ export const ROLES = [
 ];
 
 export const SUMMARY =
-  "Data Engineer with 3+ years of experience building enterprise-scale data platforms using Snowflake, Databricks, PySpark, SQL and DBT. Experienced in SQL Server to Snowflake migrations, ETL/ELT pipelines, Lakehouse architecture, Snowpark, Streams, Tasks, REST APIs, Row Access Policies (RAP), and cloud data engineering solutions processing 100M+ records/day.";
+  "Data Architecture Senior Analyst at Accenture with 3+ years of experience building enterprise-scale data platforms using Databricks, Snowflake, PySpark, SQL and DBT. Currently working in the Retail domain on data ingestion from SAP sources, pipelines orchestrated with Airflow and Astronomer, Databricks Asset Bundles (DABs), and reporting with Databricks AI/BI and Power BI. Previously delivered SQL Server to Snowflake and Oracle to Databricks migrations, and pipelines processing 100M+ records/day.";
+
+/** Short version of SUMMARY for the downloadable business card (about three lines). */
+export const CARD_SUMMARY =
+  "3+ years building enterprise-scale data platforms and pipelines with Databricks, Snowflake, PySpark, DBT and Airflow.";
 
 export const STATS = [
   { value: 3, suffix: "+", label: "Years of experience" },
@@ -61,7 +67,8 @@ export const STATS = [
 
 export const TECH_STACK = [
   "Snowflake", "Databricks", "PySpark", "DBT", "Delta Lake", "Python", "SQL",
-  "Snowpark", "Airflow", "AWS", "Azure", "REST APIs", "Power BI",
+  "Snowpark", "Airflow", "Astronomer", "DABs", "SAP", "AWS", "Azure", "REST APIs",
+  "Databricks AI/BI", "Power BI",
 ];
 
 export const SKILL_TABS = ["All", "Data & Cloud", "Engineering", "AI & ML", "Tools & BI"];
@@ -183,29 +190,53 @@ export const MEDALLION = [
 
 export const EXPERIENCES = [
   {
-    company: "Canarys Automations",
-    role: "Data Engineer",
-    period: "May 2026 – Present",
+    company: "Accenture",
+    role: "Data Architecture Senior Analyst",
+    period: "Sep 2026 – Present",
     current: true,
-    logo: canarysImg,
-    // Wide wordmark — needs a landscape box rather than the default square.
+    logo: accentureImg,
     logoWide: true,
     summary:
-      "Building enterprise-scale cloud data applications on Snowflake for the Insurance domain, and leading a SQL Server to Snowflake migration end to end.",
+      "Building and orchestrating Databricks and DBT data pipelines for the Retail domain, from SAP source ingestion through to AI/BI and Power BI reporting.",
     clients: [
       {
         name: "Confidential",
         logo: null,
         points: [
-          "Developing enterprise-scale cloud data applications using Snowflake for the Insurance domain.",
-          "Leading Microsoft SQL Server to Snowflake migration by designing scalable ETL/ELT pipelines, ensuring seamless data migration and modernization.",
-          "Implementing Snowflake Streams, Tasks, Snowpark, Dynamic Tables, and Row Access Policies (RAP) to build secure, automated, and scalable data workflows.",
-          "Designing data validation, reconciliation, and testing frameworks to ensure migration accuracy and data integrity.",
-          "Integrating enterprise applications using REST APIs and JSON-based services for automated data ingestion and synchronization.",
-          "Optimizing Snowflake query performance through warehouse tuning, clustering strategies, and SQL optimization.",
-          "Implementing RBAC, Masking Policies, and governance controls to secure sensitive insurance data.",
-          "Collaborating with business analysts, UI/UX teams, and stakeholders using Figma to translate business requirements into scalable application solutions.",
-          "Participating in Agile ceremonies, sprint planning, production deployments, and release management.",
+          "Building data pipelines on Databricks for the Retail domain.",
+          "Ingesting data from SAP source systems into Databricks.",
+          "Developing data transformations using DBT.",
+          "Orchestrating data workflows using Apache Airflow on Astronomer.",
+          "Packaging and deploying Databricks resources using Databricks Asset Bundles (DABs), with GitHub for version control.",
+          "Delivering retail reporting and analytics using Databricks AI/BI and Power BI.",
+        ],
+      },
+    ],
+    tags: ["Databricks", "DABs", "DBT", "SAP", "Airflow", "Astronomer", "GitHub", "AI/BI", "Power BI", "Retail"],
+  },
+  {
+    company: "Canarys Automations",
+    role: "Data Engineer",
+    period: "May 2026 – Sep 2026",
+    logo: canarysImg,
+    // Wide wordmark — needs a landscape box rather than the default square.
+    logoWide: true,
+    summary:
+      "Built enterprise-scale cloud data applications on Snowflake for the Insurance domain, and led a SQL Server to Snowflake migration end to end.",
+    clients: [
+      {
+        name: "Confidential",
+        logo: null,
+        points: [
+          "Developed enterprise-scale cloud data applications using Snowflake for the Insurance domain.",
+          "Led Microsoft SQL Server to Snowflake migration by designing scalable ETL/ELT pipelines, ensuring seamless data migration and modernization.",
+          "Implemented Snowflake Streams, Tasks, Snowpark, Dynamic Tables, and Row Access Policies (RAP) to build secure, automated, and scalable data workflows.",
+          "Designed data validation, reconciliation, and testing frameworks to ensure migration accuracy and data integrity.",
+          "Integrated enterprise applications using REST APIs and JSON-based services for automated data ingestion and synchronization.",
+          "Optimized Snowflake query performance through warehouse tuning, clustering strategies, and SQL optimization.",
+          "Implemented RBAC, Masking Policies, and governance controls to secure sensitive insurance data.",
+          "Collaborated with business analysts, UI/UX teams, and stakeholders using Figma to translate business requirements into scalable application solutions.",
+          "Participated in Agile ceremonies, sprint planning, production deployments, and release management.",
         ],
       },
     ],

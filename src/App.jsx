@@ -143,6 +143,29 @@ function LogoBadge({ src, name, size = "w-16 h-16", rounded = "rounded-2xl" }) {
   );
 }
 
+function BusinessCardButton({ className, children }) {
+  const [status, setStatus] = useState("idle");
+
+  const download = async () => {
+    setStatus("busy");
+    try {
+      // Loaded on demand so the QR library stays out of the main bundle.
+      const { downloadBusinessCard } = await import("./businessCard");
+      await downloadBusinessCard();
+      setStatus("idle");
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+    }
+  };
+
+  return (
+    <button onClick={download} disabled={status === "busy"} className={`${className} disabled:opacity-60`}>
+      <Download size={16} /> {status === "error" ? "Failed, try again" : children}
+    </button>
+  );
+}
+
 function Section({ id, kicker, title, subtitle, children, width = "max-w-6xl" }) {
   return (
     <section id={id} className={`${width} mx-auto scroll-mt-24 px-6 py-20`}>
@@ -249,13 +272,11 @@ function Navbar({ dark, setDark }) {
             </AnimatePresence>
           </button>
 
-          <a
-            href={CONTACT.resume}
-            download={CONTACT.resumeFileName}
+          <BusinessCardButton
             className="hidden items-center gap-2 rounded-full bg-blue-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-600 sm:flex"
           >
-            <Download size={16} /> Resume
-          </a>
+            Business Card
+          </BusinessCardButton>
 
           <button
             onClick={() => setOpen((v) => !v)}
@@ -288,13 +309,11 @@ function Navbar({ dark, setDark }) {
                   {s.label}
                 </a>
               ))}
-              <a
-                href={CONTACT.resume}
-                download={CONTACT.resumeFileName}
+              <BusinessCardButton
                 className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-blue-500 px-4 py-3 text-sm font-semibold text-white"
               >
-                <Download size={16} /> Download Resume
-              </a>
+                Download Business Card
+              </BusinessCardButton>
             </div>
           </motion.div>
         )}
@@ -403,7 +422,7 @@ function Hero() {
             whileHover={{ scale: 1.1, y: -6 }}
             className="h-16 w-16 rounded-full bg-white shadow-lg shadow-orange-500/20 ring-2 ring-white dark:ring-slate-950 md:h-20 md:w-20"
           />
-          <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 dark:bg-slate-800">
+          <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 dark:bg-slate-800 sm:block">
             {HIGHLIGHT_BADGE.title} · {HIGHLIGHT_BADGE.subtitle}
           </span>
         </motion.a>
@@ -420,7 +439,7 @@ function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           </span>
-          Data Engineer @ Canarys Automations
+          Data Architecture Senior Analyst @ Accenture
         </span>
 
         <a
@@ -451,7 +470,7 @@ function Hero() {
         transition={{ delay: 0.5 }}
         className={`mt-4 text-lg ${MUTED}`}
       >
-        Snowflake · Databricks · PySpark · DBT · Delta Lake
+        Databricks · Snowflake · PySpark · DBT · Airflow
       </motion.p>
 
       <motion.div
@@ -581,7 +600,7 @@ function Skills() {
         ))}
       </div>
 
-      <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visible.map((group) => (
             <motion.div
@@ -644,14 +663,14 @@ function ExperienceCard({ exp, index }) {
         <button
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex w-full items-center gap-4 p-6 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40"
+          className="flex w-full flex-wrap items-center justify-between gap-4 p-6 text-left sm:flex-nowrap transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40"
         >
           <LogoBadge
             src={exp.logo}
             name={exp.company}
             size={exp.logoWide ? "w-28 h-16" : "w-16 h-16"}
           />
-          <div className="min-w-0 flex-1">
+          <div className="order-last min-w-0 basis-full sm:order-none sm:flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-lg font-bold">{exp.company}</h3>
               {exp.current && (
@@ -678,7 +697,7 @@ function ExperienceCard({ exp, index }) {
               className="overflow-hidden"
             >
               <div className="border-t border-slate-200 px-6 pb-6 pt-5 dark:border-slate-800">
-                <p className={`mb-5 ${MUTED}`}>{exp.summary}</p>
+                <p className={`mb-5 last:mb-0 ${MUTED}`}>{exp.summary}</p>
 
                 {exp.clients.length > 1 && (
                   <div className="mb-5 flex flex-wrap gap-2">
@@ -699,38 +718,42 @@ function ExperienceCard({ exp, index }) {
                   </div>
                 )}
 
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={client}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-slate-500">
-                      <Briefcase size={14} /> Client: {exp.clients[client].name}
-                    </p>
-                    <ul className="space-y-2.5">
-                      {exp.clients[client].points.map((point) => (
-                        <li key={point} className="flex gap-3">
-                          <Check size={16} className="mt-1 flex-shrink-0 text-blue-500" />
-                          <span className={MUTED}>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-200 pt-5 dark:border-slate-800">
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium dark:bg-slate-800"
+                {exp.clients.length > 0 && (
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={client}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.2 }}
                     >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                      <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-slate-500">
+                        <Briefcase size={14} /> Client: {exp.clients[client].name}
+                      </p>
+                      <ul className="space-y-2.5">
+                        {exp.clients[client].points.map((point) => (
+                          <li key={point} className="flex gap-3">
+                            <Check size={16} className="mt-1 flex-shrink-0 text-blue-500" />
+                            <span className={MUTED}>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  </AnimatePresence>
+                )}
+
+                {exp.tags.length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-200 pt-5 dark:border-slate-800">
+                    {exp.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium dark:bg-slate-800"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           )}
@@ -808,7 +831,7 @@ function Architecture() {
             {layer.name} Layer
           </h3>
           <p className={`mb-6 text-lg ${MUTED}`}>{layer.desc}</p>
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             {layer.points.map((p) => (
               <div key={p} className="flex items-center gap-3 rounded-xl bg-slate-100 p-4 dark:bg-slate-800/60">
                 <Check size={16} className="flex-shrink-0 text-blue-500" />
@@ -849,7 +872,7 @@ function Projects() {
         ))}
       </div>
 
-      <motion.div layout className="grid gap-6 md:grid-cols-2">
+      <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {visible.map((project) => (
             <motion.article
@@ -899,7 +922,7 @@ function Certifications() {
       title="Certifications & Education"
       width="max-w-5xl"
     >
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {CERTIFICATIONS.map((cert, i) => (
           <motion.div
             key={cert.title}
@@ -979,7 +1002,7 @@ function Contact() {
       subtitle="Open to conversations about data platform, migration and AI engineering work."
       width="max-w-4xl"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {links.map((link, i) => (
           <motion.a
             key={link.label}
@@ -1016,13 +1039,11 @@ function Contact() {
           {copied ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
           {copied ? "Copied!" : "Copy email"}
         </button>
-        <a
-          href={CONTACT.resume}
-          download={CONTACT.resumeFileName}
+        <BusinessCardButton
           className="flex items-center gap-2 rounded-full bg-blue-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600"
         >
-          <Download size={16} /> Download Resume
-        </a>
+          Download Business Card
+        </BusinessCardButton>
       </div>
     </Section>
   );
@@ -1039,7 +1060,8 @@ export default function App() {
       <ScrollProgress />
       <Navbar dark={dark} setDark={setDark} />
 
-      <main>
+      {/* Clip cards that start off-screen before sliding in, so phones cannot scroll sideways */}
+      <main className="overflow-x-clip">
         <Hero />
         <Stats />
         <About />
