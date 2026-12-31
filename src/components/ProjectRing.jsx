@@ -5,15 +5,18 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 
 const RADIUS = 440;
+const PERSPECTIVE = 1400;
 const DRAG_PER_CARD = 340; // pixels of drag that bring the next card to the front
 
 /** Places a card on the ring. `turn` counts cards rotated, so whole numbers are resting points. */
 function RingCard({ project, index, count, turn, front, onPick }) {
   const angle = useTransform(turn, (t) => ((index - t) / count) * 2 * Math.PI);
   const transform = useTransform(angle, (a) => {
-    const x = Math.sin(a) * RADIUS;
-    const z = (Math.cos(a) - 1) * RADIUS;
-    return `translate3d(${x}px, 0, ${z}px) rotateY(${Math.sin(a) * 38}deg)`;
+    // Depth is worked out here as a plain scale, so the ring still looks right
+    // in browsers that paint 3D without hardware acceleration.
+    const scale = PERSPECTIVE / (PERSPECTIVE + (1 - Math.cos(a)) * RADIUS);
+    const x = Math.sin(a) * RADIUS * scale;
+    return `translateX(${x}px) scale(${scale}) perspective(${PERSPECTIVE}px) rotateY(${Math.sin(a) * 38}deg)`;
   });
   const opacity = useTransform(angle, (a) => 0.12 + 0.88 * ((Math.cos(a) + 1) / 2) ** 1.6);
   const zIndex = useTransform(angle, (a) => Math.round(Math.cos(a) * 10) + 10);

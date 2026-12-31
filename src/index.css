@@ -326,17 +326,14 @@
   /* ---- Projects ---- */
   .ring-stage {
     @apply cursor-grab select-none rounded-3xl active:cursor-grabbing;
-    perspective: 1400px;
     touch-action: pan-y;
   }
 
   .ring-cards {
-    @apply pointer-events-none grid justify-items-center; /* or it would cover the cards behind it */
-    transform-style: preserve-3d;
+    @apply isolate grid justify-items-center;
   }
 
   .ring-card {
-    @apply pointer-events-auto;
     grid-area: 1 / 1;
     width: min(480px, 74vw);
   }
