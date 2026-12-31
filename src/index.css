@@ -145,6 +145,11 @@
     background: rgb(14 15 24 / 0.6);
   }
 
+  .btn-ghost {
+    @apply flex h-11 items-center justify-center gap-2 rounded-full border border-white/20 px-5 font-semibold text-white transition-colors hover:border-glint hover:text-glint;
+    background: rgb(14 15 24 / 0.6);
+  }
+
   .accent-text {
     @apply bg-gradient-to-r from-electric to-glint bg-clip-text italic text-transparent;
     padding-right: 0.22em;

@@ -71,7 +71,7 @@ export default function NavPill() {
             ))}
           </ul>
 
-          <BusinessCardButton className="btn-primary hidden h-10 px-4 text-sm lg:flex">Business card</BusinessCardButton>
+          <BusinessCardButton className="btn-primary hidden h-10 px-4 text-sm lg:flex">Business Card</BusinessCardButton>
 
           <span aria-hidden="true" className="flex-1 text-center font-mono text-xs text-muted lg:hidden">
             {SECTIONS.find((s) => s.id === active)?.label}
@@ -117,7 +117,7 @@ export default function NavPill() {
                 </li>
               ))}
             </ul>
-            <BusinessCardButton className="btn-primary mt-2 flex h-12 w-full">Business card</BusinessCardButton>
+            <BusinessCardButton className="btn-primary mt-2 flex h-12 w-full">Download Business Card</BusinessCardButton>
           </motion.nav>
         )}
       </AnimatePresence>

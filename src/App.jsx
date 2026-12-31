@@ -30,7 +30,11 @@ export default function App() {
           <Certifications />
           <Contact />
         </main>
-        <footer className="py-10 text-center text-sm text-muted">{CONTACT.name}</footer>
+        <footer className="py-10 text-center text-sm text-muted">
+          <span className="font-semibold text-white">{CONTACT.name}</span>
+          <span className="mx-2">|</span>
+          {CONTACT.title}
+        </footer>
       </div>
     </MotionConfig>
   );

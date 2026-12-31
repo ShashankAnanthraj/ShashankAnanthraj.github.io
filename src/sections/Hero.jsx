@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, Sparkles } from "lucide-react";
 
 import Counter from "../components/Counter";
 import GlassCard from "../components/GlassCard";
@@ -98,7 +98,7 @@ export default function Hero() {
             <span className="accent-text block">{otherNames.join(" ")}</span>
           </h1>
           <RotatingRoles roles={ROLES} className="mt-3 w-full text-lg font-semibold text-white sm:text-xl lg:text-base xl:text-xl" />
-          <p className="mt-2 font-mono text-xs text-muted">{CONTACT.location}</p>
+          <p className="mt-2 text-sm text-muted">Databricks · Snowflake · PySpark · DBT · Airflow</p>
         </motion.div>
 
         <motion.div {...enter(1.1)} className="hero-side">
@@ -121,18 +121,21 @@ export default function Hero() {
           </GlassCard>
           <div className="flex flex-wrap items-center gap-2">
             <a href="#projects" className="btn-primary flex h-11 px-5">
-              View my work <ArrowDown size={16} aria-hidden="true" />
+              <Sparkles size={16} aria-hidden="true" /> View my work
+            </a>
+            <a href="#contact" className="btn-ghost">
+              <Mail size={16} aria-hidden="true" /> Get in touch
             </a>
             {[
-              { href: `mailto:${CONTACT.email}`, icon: Mail, label: "Email" },
-              { href: CONTACT.linkedin, icon: Linkedin, label: "LinkedIn", external: true },
-              { href: CONTACT.github, icon: Github, label: "GitHub", external: true },
+              { href: CONTACT.linkedin, icon: Linkedin, label: "LinkedIn" },
+              { href: CONTACT.github, icon: Github, label: "GitHub" },
             ].map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 aria-label={link.label}
-                {...(link.external && { target: "_blank", rel: "noreferrer" })}
+                target="_blank"
+                rel="noreferrer"
                 className="btn-icon"
               >
                 <link.icon size={18} aria-hidden="true" />

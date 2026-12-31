@@ -384,7 +384,7 @@ export const EDUCATION = {
 export const SECTIONS = [
   { id: "top", label: "Home", glow: ["blue"] },
   { id: "about", label: "About", glow: ["cyan"] },
-  { id: "experience", label: "Journey", glow: ["teal"] },
+  { id: "experience", label: "Experience", glow: ["teal"] },
   { id: "projects", label: "Projects", glow: ["violet"] },
   { id: "skills", label: "Skills", glow: ["blue"] },
   { id: "architecture", label: "Architecture", glow: ["bronze", "silver", "gold"] },
