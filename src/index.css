@@ -4,7 +4,19 @@
 
 @layer base {
   html {
+    background: #0b0a10;
+    color: #f4f6fb;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5edcf7;
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -13,3 +25,249 @@
     }
   }
 }
+
+@layer components {
+  /* ---- Ambient light: only transform and opacity ever animate ---- */
+  .ambient {
+    @apply pointer-events-none fixed inset-0 z-0 overflow-hidden;
+  }
+
+  .ambient-spot {
+    position: absolute;
+    width: 95vmax;
+    height: 95vmax;
+    animation: drift-a 38s ease-in-out infinite alternate;
+  }
+
+  .ambient-spot-a { left: -38vmax; top: -45vmax; }
+  .ambient-spot-b { right: -42vmax; top: -8vmax; animation-name: drift-b; animation-duration: 46s; }
+  .ambient-spot-c { left: 5vmax; bottom: -66vmax; animation-name: drift-c; animation-duration: 54s; }
+
+  .ambient-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, rgb(var(--glow) / var(--strength)), rgb(var(--glow) / calc(var(--strength) * 0.42)) 45%, transparent);
+  }
+
+  .led-strip {
+    @apply pointer-events-none fixed inset-x-0 top-0 z-40 h-10;
+  }
+
+  .led-colour {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent, rgb(var(--glow)) 12% 88%, transparent) top / 100% 3px no-repeat,
+      radial-gradient(50% 100% at 50% 0, rgb(var(--glow) / 0.5), transparent);
+  }
+
+  .spotlight {
+    @apply pointer-events-none fixed inset-0 z-0 overflow-hidden;
+  }
+
+  .spotlight > i {
+    position: absolute;
+    left: -300px;
+    top: -300px;
+    width: 600px;
+    height: 600px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(closest-side, rgb(150 200 255 / 0.1), transparent);
+  }
+
+  /* ---- Glass ---- */
+  .glass {
+    @apply relative rounded-3xl border border-white/10;
+    background: rgb(16 17 27 / 0.62);
+  }
+
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: 0 0 44px rgb(76 157 255 / 0.22);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .glass:hover::after,
+  .glass:focus-within::after {
+    opacity: 1;
+  }
+
+  /* A 1px ring (everything but the border is masked out) with a light moving inside it */
+  .glass-edge {
+    position: absolute;
+    inset: -1px;
+    overflow: hidden;
+    padding: 1.5px;
+    border-radius: inherit;
+    pointer-events: none;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  .glass-edge > i {
+    position: absolute;
+    left: -220px;
+    top: -220px;
+    width: 440px;
+    height: 440px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(closest-side, #9be7ff, rgb(76 157 255 / 0.4) 50%, transparent);
+  }
+
+  .nav-glass {
+    @apply border border-white/15 backdrop-blur-xl;
+    background: rgb(14 15 24 / 0.82);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+  }
+
+  /* ---- Small parts ---- */
+  .badge {
+    @apply inline-flex items-center gap-2.5 rounded-full border px-3 py-2 text-xs font-medium sm:px-4 sm:text-sm;
+    background: rgb(14 15 24 / 0.72);
+  }
+
+  .badge-link {
+    @apply border-white/15 transition-colors hover:border-glint/60;
+  }
+
+  .btn-primary {
+    @apply items-center justify-center gap-2 rounded-full bg-gradient-to-r from-electric to-glint font-semibold text-ink transition-opacity hover:opacity-90;
+  }
+
+  .btn-icon {
+    @apply flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-glint hover:text-glint;
+    background: rgb(14 15 24 / 0.6);
+  }
+
+  .accent-text {
+    @apply bg-gradient-to-r from-electric to-glint bg-clip-text italic text-transparent;
+    padding-right: 0.22em;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[60] -translate-y-24 rounded-full bg-white px-5 py-3 font-semibold text-ink focus:translate-y-0;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    @apply relative mx-auto flex max-w-[1500px] flex-col px-4 pb-16 pt-24 sm:px-8 lg:min-h-svh;
+  }
+
+  .giant-word {
+    @apply block w-full overflow-visible;
+  }
+
+  .giant-word-text {
+    @apply font-display;
+    font-size: 257px;
+  }
+
+  .giant-word-outline {
+    fill: none;
+    stroke: #8fd8ff;
+    stroke-width: 1.5;
+  }
+
+  .giant-word-halo {
+    fill: none;
+    stroke: rgb(76 157 255 / 0.2);
+    stroke-width: 9;
+    stroke-linejoin: round;
+  }
+
+  .giant-word-play .giant-word-outline {
+    stroke-dasharray: 1100;
+    animation: word-draw 1.5s cubic-bezier(0.5, 0, 0.3, 1) both;
+  }
+
+  .giant-word-play .giant-word-fill,
+  .giant-word-play .giant-word-halo {
+    animation: word-fill 0.8s ease-out 1.3s both;
+  }
+
+  .hero-grid {
+    @apply relative -mt-[7vw] grid grid-cols-1 justify-items-center gap-8;
+  }
+
+  .hero-identity {
+    @apply flex w-full min-w-0 flex-col items-center text-center;
+  }
+
+  .hero-side {
+    @apply flex w-full max-w-md flex-col items-center gap-4;
+  }
+
+  .portrait-frame {
+    @apply relative w-[62vw] max-w-[300px] overflow-hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: 50% 50% 28px 28px / 40% 40% 28px 28px;
+    border: 1px solid rgb(143 216 255 / 0.55);
+    background: #0b0a10;
+    box-shadow: 0 0 0 8px rgb(11 10 16 / 0.7), 0 0 70px rgb(45 110 255 / 0.4);
+  }
+
+  .portrait-frame img {
+    @apply h-full w-full object-cover;
+    mask-image: linear-gradient(#000 62%, transparent 100%);
+  }
+
+  /* Cools the photo's green background so it sits in the page's light */
+  .portrait-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 55% at 50% 42%, transparent 45%, rgb(14 38 100 / 0.72) 100%);
+  }
+
+  .portrait-cutout {
+    @apply w-[72vw] max-w-[420px];
+    filter: drop-shadow(0 0 40px rgb(45 110 255 / 0.35));
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .hero-identity { align-items: flex-start; text-align: left; margin-top: 7vw; }
+    .hero-side { grid-column: 1 / -1; max-width: 36rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      /* Only the portrait overlaps the word; the side columns start below it */
+      --overlap: min(12vw, 180px);
+      margin-top: calc(-1 * var(--overlap));
+      grid-template-columns: minmax(0, 1fr) min(27vw, 380px) minmax(0, 1fr);
+      align-items: start;
+      gap: 2.5rem;
+    }
+
+    .hero-portrait { order: 2; width: 100%; }
+    .hero-identity { order: 1; align-items: flex-start; text-align: left; padding-top: calc(var(--overlap) + 1.75rem); }
+    .hero-side { order: 3; align-items: flex-start; max-width: 22rem; justify-self: end; padding-top: calc(var(--overlap) + 1.75rem); }
+    .portrait-frame { width: 100%; max-width: 380px; }
+  }
+
+  @media (max-width: 767px) {
+    .ambient-spot { width: 130vmax; height: 130vmax; animation: none; }
+    .ambient-spot-c { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ambient-spot { animation: none; }
+  }
+}
+
+@keyframes drift-a { to { transform: translate3d(14vmax, 10vmax, 0) scale(1.1); } }
+@keyframes drift-b { to { transform: translate3d(-12vmax, 12vmax, 0) scale(1.08); } }
+@keyframes drift-c { to { transform: translate3d(12vmax, -10vmax, 0) scale(1.12); } }
+@keyframes word-draw { from { stroke-dashoffset: 1100; } to { stroke-dashoffset: 0; } }
+@keyframes word-fill { from { opacity: 0; } to { opacity: 1; } }

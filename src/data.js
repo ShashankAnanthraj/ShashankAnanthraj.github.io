@@ -380,12 +380,14 @@ export const EDUCATION = {
   logo: atmeImg,
 };
 
+/** Page order. `glow` names the ambient light for a section (see lib/glow.js); a list blends in turn. */
 export const SECTIONS = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "architecture", label: "Architecture" },
-  { id: "projects", label: "Projects" },
-  { id: "certifications", label: "Certifications" },
-  { id: "contact", label: "Contact" },
+  { id: "top", label: "Home", glow: ["blue"] },
+  { id: "about", label: "About", glow: ["cyan"] },
+  { id: "experience", label: "Journey", glow: ["teal"] },
+  { id: "projects", label: "Projects", glow: ["violet"] },
+  { id: "skills", label: "Skills", glow: ["blue"] },
+  { id: "architecture", label: "Architecture", glow: ["bronze", "silver", "gold"] },
+  { id: "certifications", label: "Certifications", glow: ["cyan"] },
+  { id: "contact", label: "Contact", glow: ["blue"] },
 ];
